@@ -537,14 +537,14 @@ function updateSourcesList(sources) {
 
                         card.innerHTML = `
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700/50 ${badgeColor}">${formatMediaName(media)}</span>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 ${badgeColor}">${formatMediaName(media)}</span>
                                 <div class="flex items-center gap-2">
-                                    <span class="text-[10px] text-cyan-400 font-medium">${similarity}%</span>
-                                    ${hasUrl ? '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-cyan-400"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' : ''}
+                                    <span class="text-[10px] chat-text-secondary font-medium">${similarity}%</span>
+                                    ${hasUrl ? '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chat-text-secondary"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' : ''}
                                 </div>
                             </div>
-                            <p class="text-xs text-white font-medium mb-1 line-clamp-1">${truncateText(title, 60)}</p>
-                            <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${truncateText(text, 100)}</p>
+                            <p class="text-xs chat-text font-medium mb-1 line-clamp-1">${truncateText(title, 60)}</p>
+                            <p class="text-[11px] chat-text-secondary leading-relaxed line-clamp-2">${truncateText(text, 100)}</p>
                         `;
 
                         if (hasUrl) {

@@ -110,6 +110,10 @@
     --border-color: #3D2E24;
     /* Dark brown border */
 
+    --color-factual: #9BBF8A;
+    --color-hallucination: #E58A84;
+    /* Lighter green and red: the light theme's are too dark to read here */
+
     --bubble-user-bg: linear-gradient(135deg, #895737, #5E3023);
     --bubble-bot-bg: #2A2018;
     --bubble-bot-border: #3D2E24;
@@ -403,7 +407,7 @@ body {
 .response-content h2 {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--color-coffee);
+    color: var(--text-primary);
     margin: 1rem 0 0.5rem;
     padding-bottom: 0.25rem;
     border-bottom: 2px solid var(--border-color);
@@ -432,7 +436,7 @@ body {
 }
 
 .response-content strong {
-    color: var(--color-coffee);
+    color: var(--text-primary);
     font-weight: 700;
 }
 

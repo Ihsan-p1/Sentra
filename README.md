@@ -8,6 +8,10 @@ Sentra is a chatbot that answers questions about the 2024 Indonesian election an
 
 It also checks its own answers for made-up claims, and I tested whether that check works on 152 sentences I labelled by hand. **The check I trained is not clearly better than a simple rule:** it scores 56.7% (F1), keyword matching scores 52.0%, and flagging every sentence would score 63.1%.
 
+![Sentra answering "Who won the 2024 presidential election?", with the scores of Model A and Model B beside the answer](img/screenshot.png)
+
+*A run on the full-text corpus. The panel on the right counts the sentences each check could not find in the articles: 8 of 14 for the trained check (Model A), 6 of 10 for the simple rule (Model B).*
+
 ```mermaid
 flowchart LR
     Q[User query] --> L{Small talk?}
