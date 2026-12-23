@@ -16,6 +16,10 @@ from pipeline.preprocessing import ArticlePreprocessor, ProcessedChunk
 from pipeline.embeddings import get_embedder
 
 
+class UnsupportedMediaSource(ValueError):
+    """The caller named an outlet the corpus does not have. Its message is safe to return."""
+
+
 class ArticleIngestor:
     """
     Ingests news articles into the database.
@@ -58,7 +62,7 @@ class ArticleIngestor:
 
         # Validate media source
         if article.get('media_source') not in corpus_sources():
-            raise ValueError(f"Unsupported media source: {article.get('media_source')}")
+            raise UnsupportedMediaSource(f"Unsupported media source: {article.get('media_source')}")
 
         # Insert article
         insert_article_query = """
