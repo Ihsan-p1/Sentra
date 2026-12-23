@@ -31,15 +31,15 @@ class LLMUnavailable(RuntimeError):
     into conversation memory where it then polluted follow-up resolution. An
     infrastructure failure is not a low-quality answer, and the UI should not
     grade it like one.
+
+    `message` is shown to users, so it never carries an address or a raw error.
+    `hint` can, and goes to the server log only.
     """
 
     def __init__(self, message: str, hint: str = ""):
         super().__init__(message)
         self.message = message
         self.hint = hint
-
-    def user_message(self) -> str:
-        return f"{self.message} {self.hint}".strip()
 
 
 def _is_local_endpoint(base_url: str) -> bool:
@@ -124,7 +124,7 @@ class LLMClient:
         except requests.exceptions.ConnectionError:
             print(f"[ERROR] Could not connect to {self.base_url}")
             raise LLMUnavailable(
-                f"Connection Error: could not reach {self.base_url}.",
+                "Connection Error: could not reach the model server.",
                 "Is 'ollama serve' running?" if self.is_local else "",
             )
         except requests.exceptions.Timeout:
@@ -135,7 +135,7 @@ class LLMClient:
             )
         except (KeyError, ValueError) as e:
             print(f"[ERROR] Malformed LLM response: {e}")
-            raise LLMUnavailable(f"Malformed response from the model server ({e}).")
+            raise LLMUnavailable("Malformed response from the model server.")
 
     async def generate_conversational_response(
         self,

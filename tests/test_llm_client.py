@@ -333,9 +333,29 @@ class TestFailuresRaiseInsteadOfAnswering:
         with pytest.raises(llm_module.LLMUnavailable, match="empty message"):
             await local_client.generate_conversational_response("q", {})
 
-    def test_user_message_joins_message_and_hint(self):
-        exc = llm_module.LLMUnavailable("Timeout Error.", "Raise LLM_TIMEOUT.")
-        assert exc.user_message() == "Timeout Error. Raise LLM_TIMEOUT."
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("failure", ["connection", "http", "malformed"])
+    async def test_the_message_never_carries_server_details(self, local_client, monkeypatch, failure):
+        """The message is shown to users; the address and raw errors are for the log."""
+        detail = "org_secret123 at /srv/app/config"
 
-    def test_user_message_without_a_hint_has_no_trailing_space(self):
-        assert llm_module.LLMUnavailable("Broken.").user_message() == "Broken."
+        class FakeResponse:
+            status_code = 429 if failure == "http" else 200
+            text = detail
+
+            @staticmethod
+            def json():
+                raise ValueError(detail)
+
+        def fake_post(*args, **kwargs):
+            if failure == "connection":
+                raise llm_module.requests.exceptions.ConnectionError(detail)
+            return FakeResponse()
+
+        monkeypatch.setattr(llm_module.requests, "post", fake_post)
+
+        with pytest.raises(llm_module.LLMUnavailable) as exc:
+            await local_client.generate_conversational_response("q", {})
+
+        assert detail not in exc.value.message
+        assert "localhost" not in exc.value.message
