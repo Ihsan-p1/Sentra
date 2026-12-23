@@ -232,9 +232,14 @@ class TestEngineTreatsLlmFailureAsInfrastructure:
         """Retrieval succeeded; those sources are real and worth showing."""
         assert response["sources"]["tempo"]
 
-    def test_the_underlying_error_is_surfaced(self, response):
-        assert "could not reach" in response["answer"]
-        assert "ollama" in response["answer"]
+    def test_the_reason_is_shown_and_the_hint_is_only_logged(self, engine, capsys):
+        """The hint can quote the model server's raw reply, so users must not see it."""
+        exc = LLMUnavailable("API Error 429 from the model server.", "limit reached for org_secret123")
+        response = engine._llm_error_response(exc, "en", "default", "s1", {})
+
+        assert "API Error 429" in response["answer"]
+        assert "org_secret123" not in str(response)
+        assert "org_secret123" in capsys.readouterr().out
 
     def test_raw_answer_is_empty_so_nothing_downstream_verifies_it(self, response):
         assert response["raw_answer"] == ""

@@ -260,8 +260,9 @@ class ChatbotEngine:
         the sidebar render "Not evaluated" rather than inventing a score for text
         that is not an answer.
         """
+        print(f"[ERROR] No completion: {exc.message} {exc.hint}".rstrip())
         return {
-            "answer": f"{refusal('llm_unavailable', language)}\n\n`{exc.user_message()}`",
+            "answer": f"{refusal('llm_unavailable', language)}\n\n`{exc.message}`",
             "raw_answer": "",
             "error": "llm_unavailable",
             "language": language,

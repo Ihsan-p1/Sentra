@@ -14,7 +14,7 @@ sys.path.append('..')
 from config.settings import settings
 from chatbot.engine import ChatbotEngine
 from database.connection import db_manager
-from pipeline.ingest import ArticleIngestor
+from pipeline.ingest import ArticleIngestor, UnsupportedMediaSource
 
 # Marks articles that arrived through the API rather than from a corpus file.
 # Without it these rows land with corpus_version NULL, which the startup
@@ -104,7 +104,8 @@ async def clear_chat_endpoint(request: ClearChatRequest):
             "session_id": request.session_id
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        print(f"[ERROR] Clearing the session failed: {e}")
+        raise HTTPException(status_code=500, detail="Could not clear the conversation")
 
 def _require_ingest_key(provided: Optional[str]) -> None:
     """
@@ -138,8 +139,8 @@ async def ingest_endpoint(article: ArticleRequest, x_api_key: Optional[str] = He
             article_data, corpus_version=API_CORPUS_VERSION
         )
         return {"status": "success", "article_id": article_id}
-    except ValueError as e:
-        # Unsupported media source is the caller's mistake, not a server fault.
+    except UnsupportedMediaSource as e:
+        # The caller's mistake, not a server fault. Any other ValueError is ours.
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         print(f"[ERROR] Ingestion failed: {e}")
@@ -186,7 +187,8 @@ async def health_check():
             }
         except Exception as e:
             checks["database_reachable"] = False
-            corpus = {"error": str(e)}
+            print(f"[ERROR] Health check could not read the corpus: {e}")
+            corpus = {"error": "Could not read the corpus from the database"}
 
     degraded = [name for name, value in checks.items() if value is False]
     if corpus.get("consistent") is False:
@@ -197,7 +199,7 @@ async def health_check():
         "degraded": degraded,
         "checks": checks,
         "corpus": corpus,
-        "llm": {"model": settings.LLM_MODEL, "base_url": settings.LLM_BASE_URL},
+        "llm": {"model": settings.LLM_MODEL},
         "version": "2.0-chatbot",
     }
 
