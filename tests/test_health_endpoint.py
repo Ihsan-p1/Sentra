@@ -81,13 +81,14 @@ class TestHealthyState:
         assert corpus["consistent"] is True
 
     @pytest.mark.asyncio
-    async def test_llm_target_is_reported(self, wire):
+    async def test_the_model_is_reported_without_its_address(self, wire):
+        """Anyone can call this endpoint, and the address may be an internal host."""
         wire(FakeChatbot(), FakeIngestor())
 
-        llm = (await routes.health_check())["llm"]
+        result = await routes.health_check()
 
-        assert llm["model"] == settings.LLM_MODEL
-        assert llm["base_url"] == settings.LLM_BASE_URL
+        assert result["llm"] == {"model": settings.LLM_MODEL}
+        assert settings.LLM_BASE_URL not in str(result)
 
     @pytest.mark.asyncio
     async def test_session_counters_are_exposed(self, wire):

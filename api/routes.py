@@ -199,7 +199,7 @@ async def health_check():
         "degraded": degraded,
         "checks": checks,
         "corpus": corpus,
-        "llm": {"model": settings.LLM_MODEL, "base_url": settings.LLM_BASE_URL},
+        "llm": {"model": settings.LLM_MODEL},
         "version": "2.0-chatbot",
     }
 
