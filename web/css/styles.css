@@ -26,7 +26,7 @@
     /* Accent - Secondary emphasis */
 
     /* === SEMANTIC COLORS (Analysis Results) === */
-    --color-factual: #4F6F52;
+    --color-factual: #3F5C43;
     /* Factual Confidence - Verified */
     --color-factual-light: #6B8E5A;
     /* Factual highlight */
@@ -46,9 +46,9 @@
     /* === TEXT === */
     --text-primary: #5E3023;
     /* Coffee - authoritative data */
-    --text-secondary: #895737;
-    /* Chestnut - supporting info */
-    --text-muted: #A08068;
+    --text-secondary: #7A4C2F;
+    /* Dark chestnut - supporting info */
+    --text-muted: #7D5C46;
     /* Muted brown */
 
     /* === BORDERS === */
@@ -105,7 +105,7 @@
     /* Sand text */
     --text-secondary: #DAB49D;
     /* Camel text */
-    --text-muted: #A08068;
+    --text-muted: #B39479;
 
     --border-color: #3D2E24;
     /* Dark brown border */
@@ -189,7 +189,7 @@ body {
 }
 
 .header-subtitle {
-    color: var(--color-chestnut);
+    color: var(--text-secondary);
     font-weight: 500;
 }
 

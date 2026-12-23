@@ -224,7 +224,7 @@ function appendMessage(text, sender, analysisData = null) {
 
             const viewBtn = document.createElement('button');
             viewBtn.className = 'text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-black/5 transition-colors';
-            viewBtn.style.color = 'var(--color-chestnut)';
+            viewBtn.style.color = 'var(--text-secondary)';
             viewBtn.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
@@ -353,7 +353,7 @@ function updateSidebar(data) {
             item.className = 'p-2 rounded-lg';
             item.style.cssText = 'background: var(--bg-secondary); border: 1px solid var(--border-color);';
             item.innerHTML = `
-                <span class="text-[10px] font-bold uppercase" style="color: var(--color-chestnut);">${media.replace('_', ' ')}</span>
+                <span class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">${media.replace('_', ' ')}</span>
                 <div class="grid grid-cols-2 gap-2 mt-1">
                     <div class="text-[10px] p-1.5 rounded" style="color: var(--text-secondary); background: var(--factual-bg); border: 1px solid var(--factual-border);">
                         <strong>A:</strong> ${keywordsA.join(', ') || 'N/A'}
