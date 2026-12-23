@@ -110,6 +110,10 @@
     --border-color: #3D2E24;
     /* Dark brown border */
 
+    --color-factual: #9BBF8A;
+    --color-hallucination: #E58A84;
+    /* Lighter green and red: the light theme's are too dark to read here */
+
     --bubble-user-bg: linear-gradient(135deg, #895737, #5E3023);
     --bubble-bot-bg: #2A2018;
     --bubble-bot-border: #3D2E24;
