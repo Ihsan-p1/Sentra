@@ -403,7 +403,7 @@ body {
 .response-content h2 {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--color-coffee);
+    color: var(--text-primary);
     margin: 1rem 0 0.5rem;
     padding-bottom: 0.25rem;
     border-bottom: 2px solid var(--border-color);
@@ -432,7 +432,7 @@ body {
 }
 
 .response-content strong {
-    color: var(--color-coffee);
+    color: var(--text-primary);
     font-weight: 700;
 }
 
