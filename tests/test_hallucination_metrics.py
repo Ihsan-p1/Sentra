@@ -6,7 +6,12 @@ catch, so recall is the catch rate.
 """
 import numpy as np
 
-from evaluation.hallucination_metrics import binary_scores, cluster_bootstrap_ci, label_agreement
+from evaluation.hallucination_metrics import (
+    binary_scores,
+    cluster_bootstrap_ci,
+    label_agreement,
+    paired_bootstrap_difference,
+)
 from evaluation.hallucination_report import build_report, claim_rows, claude_agreement, predict_all
 
 T, F = True, False
@@ -176,3 +181,15 @@ def test_report_without_retrained_column_has_three_columns():
     assert header.count("|") - 1 == 1 + 3
     assert set(data["real"]) == {"model_a", "model_b", "always_supported"}
     assert "out-of-fold" not in markdown
+
+
+def test_paired_difference_of_equal_checkers_is_zero():
+    y, p = [T, F, T, F], [T, T, F, F]
+    assert paired_bootstrap_difference(["a", "a", "b", "b"], y, p, p, "f1") == (0.0, 0.0, 0.0)
+
+
+def test_paired_difference_has_the_sign_of_the_better_checker():
+    groups, y = ["a", "a", "b", "b", "c", "c"], [T, F] * 3
+    diff, lo, hi = paired_bootstrap_difference(groups, y, y, [not t for t in y], "f1")
+    assert (diff, lo, hi) == (1.0, 1.0, 1.0)
+    assert paired_bootstrap_difference(groups, y, [not t for t in y], y, "f1")[0] == -1.0

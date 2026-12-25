@@ -57,6 +57,33 @@ def cluster_bootstrap_ci(
     return float(lo), float(hi)
 
 
+def paired_bootstrap_difference(
+    groups: List[str],
+    y_true: List[bool],
+    y_pred_a: List[bool],
+    y_pred_b: List[bool],
+    metric: str,
+    n_boot: int = 10000,
+    seed: int = 0,
+) -> Tuple[float, float, float]:
+    """A minus B on the same sentences: the difference and its 95% interval, resampling whole questions."""
+    by_group: Dict[str, List[int]] = {}
+    for i, g in enumerate(groups):
+        by_group.setdefault(g, []).append(i)
+    members = list(by_group.values())
+    rng = np.random.default_rng(seed)
+
+    def difference(idx) -> Optional[float]:
+        truth = [y_true[i] for i in idx]
+        a, b = (binary_scores(truth, [p[i] for i in idx])[metric] for p in (y_pred_a, y_pred_b))
+        return None if a is None or b is None else a - b
+
+    drawn = (difference([i for k in rng.integers(0, len(members), size=len(members)) for i in members[k]])
+             for _ in range(n_boot))
+    lo, hi = np.percentile([d for d in drawn if d is not None], [2.5, 97.5])
+    return float(difference(range(len(y_true)))), float(lo), float(hi)
+
+
 def label_agreement(a: List[str], b: List[str]) -> Dict:
     """Raw agreement and Cohen's kappa between two labelling passes over the same sentences."""
     n = len(a)
