@@ -16,10 +16,10 @@ Model A is a logistic regression over five similarity and overlap features, trai
 | Macro F1 | 0.613 | 0.588 | 0.350 | 0.315 |
 
 - Recall, precision and F1 are for the unsupported class, which is 46.1% of the sentences. That is why flagging everything beats both models on F1. Macro F1 averages both classes, and there both models beat both guesses.
-- I did not compute a paired difference between A and B, so the reading is "not shown different", not "equal".
+- On the same sentences Model A leads Model B by 4.7 points of F1, with a 95% interval of -5.0 to +16.4 over questions (`python scripts/compare_checks.py`). The interval contains zero, so the reading is "not shown different", not "equal".
 - In a separate check, the overrides and the floor changed none of the 152 decisions. The regression alone scores the same 56.7%.
 - Refitting the regression on my own labels did not help: F1 43.4% [30.5, 54.0].
-- Swapped facts mostly pass. Of 17 supported sentences with one fact changed, Model A flags 3 and Model B flags 5.
+- Swapped facts mostly pass. Of 17 supported sentences with one fact changed, Model A flags 3 and Model B flags 5. Model A had flagged none of the 17 before the change, Model B 3 of its 5. Neither model compares years or numbers exactly: Model A finds none of the 8 changed years, Model B 1.
 
 I labelled alone. Relabelling 30 sentences blind gave Cohen's kappa 0.93, which measures my consistency with myself. An AI assistant's reading was shown to me after each answer, and I then changed 8 labels, so later answers may lean towards it. Report: [`hallucination_real.md`](../evaluation/results/hallucination_real.md).
 
